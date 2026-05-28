@@ -1,0 +1,561 @@
+\documentclass[12pt, a4paper]{article}
+
+% Pacotes essenciais
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+
+% Pacotes para Cores e Gráficos
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{pgfplots}
+\usepackage{pgf-pie}
+\pgfplotsset{compat=1.18}
+
+% FIX 1: Biblioteca de sombras para o drop shadow funcionar
+\usetikzlibrary{shadows}
+
+% Pacote para quebra automática de links
+\usepackage{xurl} 
+\usepackage{hyperref}
+
+% Configuração de links
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+    citecolor=blue,
+    breaklinks=true
+}
+
+% Definição das cores baseadas no template
+\definecolor{myMaroon}{RGB}{145, 20, 41}      
+\definecolor{myLightPink}{RGB}{247, 230, 235} 
+\definecolor{myDarkPink}{RGB}{235, 195, 205}  
+\definecolor{myBlue}{RGB}{41, 128, 185}
+\definecolor{myDarkGray}{RGB}{80, 80, 80}
+
+\title{\textbf{Relatório de Imersão: ODS 11} \\ \large Projeto: Imersão ODS - O Impacto dos Alagamentos no Comércio Local}
+\author{\textbf{Grupo 15:} Samara Silvia Sabino Correa}
+\date{Maio de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este relatório descreve a etapa de Imersão (Design Thinking) voltada para a investigação dos impactos financeiros e estruturais causados por alagamentos urbanos nos pequenos comércios da Região Metropolitana do Recife. O projeto está alinhado ao Objetivo de Desenvolvimento Sustentável (ODS) 11, que visa tornar as cidades mais inclusivas, seguras e resilientes. Para mapear o cenário, utilizou-se a Pesquisa Desk (abrangendo o escopo temporal de 2018 a 2025, com atualizações para 2026) e estruturou-se uma pesquisa primária quanti-qualitativa por meio de formulário online direcionado aos comerciantes locais. Os achados iniciais indicam que, além da perda direta de estoque, os lojistas sofrem com a falta de canais de comunicação eficientes e antecipados para a mitigação de danos, evidenciando a necessidade de soluções hiperlocais de alerta e preparo.
+\end{abstract}
+
+\textbf{Palavras-chave:} Alagamentos Urbanos, Comércio Local, Design Thinking, ODS 11, Região Metropolitana do Recife.
+
+\vspace{0.5cm}
+\noindent\textbf{Destaques da Imersão:}
+\begin{itemize}[noitemsep]
+    \item \textbf{Prejuízo Cíclico:} A perda de mercadorias no estoque representa o maior dano financeiro, superando os danos à estrutura física das lojas.
+    \item \textbf{Comunicação Deficiente:} A maioria dos comerciantes não recebe alertas oficiais em tempo hábil para salvar seus produtos, dependendo de observação visual e grupos informais.
+    \item \textbf{Ações Paliativas:} Identificou-se o uso frequente de barreiras físicas ("gambiarras") criadas pelos próprios lojistas para tentar conter o avanço da água.
+\end{itemize}
+
+\newpage
+\section{Introdução}
+O Design Thinking é uma abordagem centrada no ser humano que acelera a inovação e resolve problemas complexos. Nesta disciplina, o objetivo é utilizar essa metodologia para entender profundamente as necessidades dos usuários antes de propor qualquer solução digital ou de processo. A primeira etapa, a Imersão, é fundamental para o alinhamento da pesquisa, desconstrução de preconceitos e aproximação com o contexto real do desafio proposto.
+
+Dentro desse escopo metodológico, o presente projeto investiga o problema crônico dos alagamentos na Região Metropolitana do Recife, com um recorte específico focado nas dores dos pequenos comerciantes. A infraestrutura de escoamento deficitária, aliada ao avanço das mudanças climáticas, transforma os períodos de chuva em desastres econômicos locais. A água que invade as lojas não leva apenas mercadorias, mas também interrompe o fluxo de clientes e gera altos custos de reparo e limpeza.
+
+O projeto conecta-se diretamente ao ODS 11 (Cidades e Comunidades Sustentáveis). A meta deste ODS inclui reduzir significativamente o número de pessoas afetadas por desastres e diminuir as perdas econômicas diretas em relação ao PIB global. Não é possível falar em uma cidade resiliente e sustentável sem garantir a segurança e a continuidade da economia local, que sustenta milhares de famílias nos bairros impactados.
+
+Portanto, a escolha desse tema faz sentido ao cruzar um problema ambiental/urbano com uma dor econômica clara. Ao focar nos pequenos empreendedores, busca-se encontrar oportunidades de inovação que possam empoderar essa classe, seja através de sistemas de alerta ágeis, redes de apoio mútuo ou cartilhas de preparação, mitigando os efeitos do clima na sobrevivência dos pequenos negócios.
+
+\section{Metodologia}
+
+\subsection{Matriz de Alinhamento}
+Para garantir que o projeto estivesse focado no escopo e desafio corretos, os parâmetros de alinhamento foram definidos da seguinte forma:
+\begin{itemize}[noitemsep]
+    \item \textbf{Quem pode estar sendo afetado?} Pequenos comerciantes e lojistas da Região Metropolitana do Recife.
+    \item \textbf{O que o grupo quer descobrir?} Como os alagamentos impactam financeiramente a rotina desses comércios e quais estratégias eles já usam para tentar salvar suas mercadorias.
+    \item \textbf{Quais técnicas de imersão planejam usar?} Pesquisa Desk e Formulário Online (Survey) com comerciantes locais.
+    \item \textbf{O que está DENTRO do escopo?} Impactos dos alagamentos no comércio local, prejuízos financeiros diretos, perda de mercadoria e soluções paliativas rotineiras.
+    \item \textbf{O que está FORA do escopo?} Grandes obras de macrodrenagem da prefeitura, impactos em indústrias gigantes e problemas habitacionais (deslizamentos de encostas).
+    \item \textbf{Hipótese de solução (ideia inicial):} Um sistema de alerta hiperlocal rápido, uma cartilha de prevenção ágil para estoques, ou uma rede de apoio mútuo entre lojistas via WhatsApp.
+    \item \textbf{Resultado esperado da imersão:} Mapear as reais dores e comportamentos dos comerciantes durante as chuvas, para ter dados suficientes para definir o problema central.
+\end{itemize}
+
+\subsection{Matriz CSD e Perguntas de Pesquisa}
+
+Abaixo está o mapeamento do conhecimento prévio e das incertezas do grupo que guiaram a pesquisa de campo.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{myMaroon} \multicolumn{3}{|c|}{\textcolor{white}{\textbf{MATRIZ CSD}}} \\ \hline
+\rowcolor{myLightPink}
+\centering\textbf{CERTEZAS} & \centering\textbf{SUPOSIÇÕES} & \centering\arraybackslash\textbf{DÚVIDAS} \\ \hline
+1. Os alagamentos causam perdas de estoque e danos a móveis. & 1. Acreditamos que a maioria não possui seguro contra enchentes. & 1. Qual o tempo médio de limpeza da loja antes de reabrir? \\ \hline
+2. A infraestrutura de escoamento em muitas áreas é antiga e insuficiente. & 2. Acreditamos que a perda de mercadorias dói mais no bolso do que danos à estrutura. & 2. Quais barreiras físicas (gambiarras) eles já constroem nas portas? \\ \hline
+3. Dias de chuva forte afastam clientes e zeram o faturamento. & 3. Informam-se mais por grupos de WhatsApp do que por canais oficiais. & 3. Com quanto tempo de aviso antecipado eles conseguiriam agir? \\ \hline
+4. O problema é cíclico e se agrava sempre nos mesmos meses (inverno). & 4. Os alertas oficiais da Defesa Civil não chegam a tempo de salvarem os produtos. & 4. Qual é o sentimento principal deles ao ver a água subindo? \\ \hline
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Perguntas de Pesquisa:}
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm, noitemsep]
+    \item Com quanto tempo de antecedência você precisaria ser avisado sobre um alagamento para conseguir proteger sua loja?
+    \item Quais adaptações físicas ou "gambiarras" você já fez no seu ponto comercial para tentar barrar a água?
+    \item Aproximadamente, quanto tempo o seu comércio fica fechado só para fazer a limpeza pesada pós-chuva?
+    \item Você possui alguma reserva financeira ou seguro específico para cobrir perdas causadas por chuva?
+    \item Se existisse um canal de aviso exclusivo e rápido para comerciantes, por onde você preferiria recebê-lo?
+    \item Qual foi a mercadoria ou equipamento mais caro que você já perdeu para a água?
+\end{itemize}
+
+\subsection{Técnicas de Imersão e Justificativa}
+O grupo optou por utilizar \textbf{Pesquisa Desk} e um \textbf{Formulário Online (Survey quanti-qualitativo)}. A justificativa para a Pesquisa Desk é a necessidade de embasamento acadêmico e jornalístico sobre a realidade urbana da região, compreendendo o macrocenário. O Formulário foi escolhido pela facilidade de distribuição entre lojistas em momentos em que eles não podem parar a operação da loja para longas entrevistas, garantindo o anonimato necessário para que relatem prejuízos financeiros e estruturais com total sinceridade.
+
+\subsection{Pesquisa Desk: Escopo e Resultados}
+A pesquisa secundária obedeceu ao escopo temporal de \textbf{2018 a 2025} (com adições estratégicas de documentos de 2026). Os resultados indicam o esgotamento da infraestrutura de "drenagem cinza", mostrando que as perdas no comércio da Região Metropolitana do Recife em dias de chuva podem chegar a 30\% do faturamento (Movimento Econômico, 2022). O levantamento comprovou a necessidade de transição para modelos adaptativos e mapeou como a falta de saneamento básico potencializa o esvaziamento comercial nas áreas afetadas.
+
+\subsection{Resultados do Formulário de Campo (Survey)}
+O formulário online ficou no ar por um período de \textbf{10 dias}, alcançando uma amostra válida de \textbf{30 pequenos comerciantes} da Região Metropolitana do Recife (com forte concentração nos bairros de Afogados, Boa Viagem e Centro do Paulista). 
+
+A tabulação dos dados confirmou nossas suposições mais críticas: a ausência quase total de comunicação oficial em tempo hábil e o prejuízo cíclico atrelado à perda de mercadorias. Os dados coletados demonstram que a dor do usuário não está apenas no alagamento em si, mas na falta de preparo e na letargia pós-chuva, conforme ilustrado no relato qualitativo de um dos entrevistados: \textit{"O pior não é a água entrar no dia, é a lama misturada com esgoto que fica. O cheiro afasta a clientela por quase uma semana."}
+
+Abaixo, a representação visual dos principais dados coletados pelo formulário:
+
+% ============================================================
+% GRÁFICO 1 — Segmento do comércio (Pizza)
+% ============================================================
+\begin{figure}[H]
+\centering
+\caption{\textbf{Qual é o principal segmento do seu comércio?} \\ \small Amostra: 30 comerciantes da RMR}
+\vspace{0.3cm}
+\begin{tikzpicture}
+  \pie[
+    color={myMaroon, myDarkPink, myBlue},
+    text=legend,
+    radius=2.8,
+    style={drop shadow}
+  ]{
+    40/Mercadinhos (40\%),
+    30/Lojas de Roupas (30\%),
+    30/Serviços em Geral (30\%)
+  }
+\end{tikzpicture}
+\end{figure}
+
+% ============================================================
+% GRÁFICO 2 — Ponto comercial no nível da rua (Pizza)
+% ============================================================
+\begin{figure}[H]
+\centering
+\caption{\textbf{O ponto comercial fica no nível da rua / térreo?} \\ \small Amostra: 30 comerciantes da RMR}
+\vspace{0.3cm}
+\begin{tikzpicture}
+  \pie[
+    color={myMaroon, myDarkGray},
+    text=legend,
+    radius=2.5,
+    style={drop shadow}
+  ]{
+    85/Sim — Térreo (85\%),
+    15/Não — Galeria ou 1º andar (15\%)
+  }
+\end{tikzpicture}
+\end{figure}
+
+% ============================================================
+% GRÁFICO 3 — Impacto nos últimos 3 anos (Barras horizontais)
+% ============================================================
+\begin{figure}[H]
+\centering
+\caption{\textbf{Nos últimos 3 anos, o funcionamento foi prejudicado por alagamentos?} \\ \small Amostra: 30 comerciantes da RMR}
+\vspace{0.3cm}
+\begin{tikzpicture}
+\begin{axis}[
+    xbar,
+    bar width=20pt,
+    width=12cm,
+    height=5cm,
+    enlarge y limits=0.5,
+    xmin=0, xmax=115,
+    xlabel={\% dos Entrevistados},
+    symbolic y coords={
+      {Não afetou},
+      {Perdeu movimento de clientes},
+      {Entrou água na loja}
+    },
+    ytick=data,
+    y tick label style={text width=5.2cm, align=right, font=\small},
+    nodes near coords,
+    nodes near coords align={horizontal},
+    nodes near coords style={font=\small\bfseries, color=myDarkGray},
+    xmajorgrids=true,
+    grid style={dashed, gray!25},
+    axis line style={gray!50},
+    tick style={draw=none},
+    xtick style={draw=none},
+]
+% FIX 2: espaço removido após a vírgula em cada coordenada
+\addplot[fill=myMaroon, draw=none] coordinates {
+    (70,{Entrou água na loja})
+    (25,{Perdeu movimento de clientes})
+    (5,{Não afetou})
+};
+\end{axis}
+\end{tikzpicture}
+\end{figure}
+
+% ============================================================
+% GRÁFICO 4 — Frequência de alagamento (Barras verticais)
+% ============================================================
+\begin{figure}[H]
+\centering
+\caption{\textbf{Com que frequência a rua do comércio costuma alagar?} \\ \small Amostra: 30 comerciantes da RMR}
+\vspace{0.3cm}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=45pt,
+    width=12cm,
+    height=7cm,
+    enlarge x limits=0.3,
+    ymin=0, ymax=80,
+    ylabel={\% dos Lojistas},
+    symbolic x coords={
+      {Só temporais\\ muito fortes},
+      {Toda semana\\ (período de chuvas)},
+      {Qualquer chuva\\ mais forte}
+    },
+    xtick=data,
+    x tick label style={text width=3.2cm, align=center, font=\small},
+    nodes near coords,
+    nodes near coords align={vertical},
+    nodes near coords style={font=\small\bfseries, color=myDarkGray},
+    ymajorgrids=true,
+    grid style={dashed, gray!25},
+    axis line style={gray!50},
+    tick style={draw=none},
+]
+\addplot[fill=myDarkPink, draw=myMaroon, line width=0.6pt] coordinates {
+    ({Só temporais\\ muito fortes},        10)
+    ({Toda semana\\ (período de chuvas)},  30)
+    ({Qualquer chuva\\ mais forte},        60)
+};
+\end{axis}
+\end{tikzpicture}
+\end{figure}
+
+% ============================================================
+% GRÁFICO 5 — Maiores prejuízos — múltipla escolha (Barras horizontais)
+% ============================================================
+\begin{figure}[H]
+\centering
+\caption{\textbf{Quais foram os maiores prejuízos sofridos?} \\ \small Múltipla escolha — \% de incidência — Amostra: 30 comerciantes da RMR}
+\vspace{0.3cm}
+\begin{tikzpicture}
+\begin{axis}[
+    xbar,
+    bar width=20pt,
+    width=12cm,
+    height=6cm,
+    enlarge y limits=0.25,
+    xmin=0, xmax=120,
+    xlabel={\% de Incidência},
+    symbolic y coords={
+      {Danos em móveis/equipamentos},
+      {Perda de mercadorias/estoque},
+      {Queda nas vendas (clientes)},
+      {Gastos com limpeza e reparos}
+    },
+    ytick=data,
+    y tick label style={text width=5.5cm, align=right, font=\small},
+    nodes near coords,
+    nodes near coords align={horizontal},
+    nodes near coords style={font=\small\bfseries, color=myDarkGray},
+    xmajorgrids=true,
+    grid style={dashed, gray!25},
+    axis line style={gray!50},
+    tick style={draw=none},
+]
+% FIX 2: espaço removido após a vírgula em cada coordenada
+\addplot[fill=myDarkGray, draw=none] coordinates {
+    (50,{Danos em móveis/equipamentos})
+    (80,{Perda de mercadorias/estoque})
+    (90,{Queda nas vendas (clientes)})
+    (100,{Gastos com limpeza e reparos})
+};
+\end{axis}
+\end{tikzpicture}
+\end{figure}
+
+% ============================================================
+% GRÁFICO 6 — Fontes de alerta (Barras horizontais)
+% ============================================================
+\begin{figure}[H]
+\centering
+\caption{\textbf{Por onde você costuma receber avisos de chuvas fortes?} \\ \small Amostra: 30 comerciantes da RMR}
+\vspace{0.3cm}
+\begin{tikzpicture}
+\begin{axis}[
+    xbar,
+    bar width=20pt,
+    width=12cm,
+    height=5cm,
+    enlarge y limits=0.5,
+    xmin=0, xmax=115,
+    xlabel={\% dos Entrevistados},
+    symbolic y coords={
+      {Defesa Civil (alertas oficiais)},
+      {TV ou Rádio},
+      {Observação própria / WhatsApp}
+    },
+    ytick=data,
+    y tick label style={text width=5.2cm, align=right, font=\small},
+    nodes near coords,
+    nodes near coords align={horizontal},
+    nodes near coords style={font=\small\bfseries, color=myDarkGray},
+    xmajorgrids=true,
+    grid style={dashed, gray!25},
+    axis line style={gray!50},
+    tick style={draw=none},
+]
+% FIX 2: espaço removido após a vírgula em cada coordenada
+\addplot[fill=myBlue, draw=none] coordinates {
+    (0,{Defesa Civil (alertas oficiais)})
+    (15,{TV ou Rádio})
+    (85,{Observação própria / WhatsApp})
+};
+\end{axis}
+\end{tikzpicture}
+\end{figure}
+
+% ============================================================
+% GRÁFICO 7 — Abertura para entrevista (Pizza)
+% ============================================================
+\begin{figure}[H]
+\centering
+\caption{\textbf{Toparia bater um papo rápido para aprofundamento?} \\ \small Amostra: 30 comerciantes da RMR}
+\vspace{0.3cm}
+\begin{tikzpicture}
+  \pie[
+    color={myBlue, myDarkGray},
+    text=legend,
+    radius=2.3,
+    style={drop shadow}
+  ]{
+    30/Sim (30\%),
+    70/Não (70\%)
+  }
+\end{tikzpicture}
+\end{figure}
+
+\section{Definição}
+
+\subsection{Persona}
+
+Com base nos dados coletados na etapa de Imersão — especialmente no perfil majoritário
+identificado pelo formulário (comerciantes do segmento de mercadinhos, ponto térreo,
+bairros de Afogados e entorno) —, foi construída a seguinte persona representativa do
+público-alvo do projeto.
+
+\vspace{0.3cm}
+\noindent\textbf{Adalberto Jurandir dos Santos} tem 43 anos, é solteiro e dono do
+\textit{Mercadinho Confiança}, localizado no bairro de Afogados, Recife — um ponto
+térreo de frente para a calçada, em uma rua que alaga com qualquer chuva mais forte.
+Trabalha no comércio há mais de 15 anos e o mercadinho é sua única fonte de renda.
+
+Homem de estatura média, meio calvo e de temperamento ranzinza — como ele mesmo admite
+—, Adalberto convive com pressão alta e dificuldade para dormir nos dias em que a
+previsão anuncia chuva. O medo não é exagerado: ele já perdeu geladeiras, prateleiras
+e centenas de reais em mercadorias perecíveis para a água que entrou sem aviso. O pior,
+segundo ele, não é a chuva em si: é a lama misturada com esgoto que fica por dias
+afastando os clientes, mesmo depois que a água baixa.
+
+Sua rotina nos meses de inverno inclui cobrir os produtos com lona plástica, suspender
+equipamentos eletrônicos das tomadas e, em dias de temporal mais forte, simplesmente
+não abrir. Ele não recebe alertas da Defesa Civil — fica sabendo pela observação do
+céu, por grupos de WhatsApp com outros lojistas do bairro ou quando a água já está na
+calçada. Sua maior vontade é ter uma forma direta, rápida e confiável de ser avisado
+com antecedência suficiente para agir — e um canal onde possa reportar as condições
+precárias da infraestrutura local sem ficar sem resposta.
+
+\vspace{0.3cm}
+\noindent A Figura~\ref{fig:persona} apresenta o painel visual da persona construída
+no Figma, consolidando os principais atributos identificados.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{persona-adalberto.png}
+    \caption{Painel visual da Persona — Adalberto Jurandir dos Santos}
+    \label{fig:persona}
+\end{figure}
+
+% ============================================================
+\subsection{Mapa de Empatia}
+
+O Mapa de Empatia foi construído como ferramenta de síntese qualitativa, organizado em
+sete dimensões que aprofundam a compreensão da experiência de Adalberto para além dos
+dados numéricos do formulário.
+
+\vspace{0.2cm}
+\noindent\textbf{O que ele pensa e sente?} Adalberto carrega um estado crônico de
+ansiedade durante os meses de inverno. A insônia nos dias com previsão de chuva, o
+medo de ficar ilhado dentro do próprio estabelecimento e a frustração de ser sempre
+reativo — nunca conseguindo se antecipar — compõem seu cenário emocional. No campo dos
+desejos, ele sonha com uma solução de infraestrutura definitiva para o bairro e, de
+forma mais imediata, com algum mecanismo confiável de alerta antecipado.
+
+\noindent\textbf{O que ele vê?} Vê vizinhos e outros lojistas sofrendo os mesmos danos
+todo inverno. Observa a rua alagar com qualquer chuva mais forte e acompanha grupos de
+WhatsApp onde fotos de danos circulam como registro coletivo de impotência. Vê obras
+que nunca chegam.
+
+\noindent\textbf{O que ele fala?} Suas falas revelam resignação e desconfiança nas
+instituições: \textit{``Aviso? Fico sabendo quando a água já tá na porta.''} e
+\textit{``Não adianta ligar pra prefeitura, não resolve nada.''} são representativas
+do seu discurso cotidiano durante o período de chuvas.
+
+\noindent\textbf{O que ele faz?} Cobre prateleiras com lona plástica, suspende
+equipamentos eletrônicos das tomadas, reduz o volume de estoque no inverno para limitar
+perdas e decide não abrir o estabelecimento em dias de temporal — baseando-se apenas na
+observação do céu e em alertas informais de grupos de WhatsApp.
+
+\noindent\textbf{O que ele escuta?} Seus principais canais de informação são os grupos
+de WhatsApp de lojistas do bairro, comentários de clientes e, eventualmente, TV e rádio
+— fontes que chegam tarde e de forma genérica. Não recebe nenhuma comunicação direta da
+Defesa Civil ou da Prefeitura.
+
+\noindent\textbf{O que ele precisa?} Alertas de risco com antecedência real (mínimo de
+uma hora), um canal direto de comunicação com o poder público para reportar problemas
+de infraestrutura e alguma forma de suporte para recuperação de mercadorias e
+equipamentos danificados.
+
+\vspace{0.3cm}
+\noindent A Figura~\ref{fig:empatia} apresenta o Mapa de Empatia visual elaborado no
+Figma, estruturado conforme os sete quadrantes da ferramenta.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{mapa-empatia.png}
+    \caption{Mapa de Empatia — Adalberto Jurandir dos Santos}
+    \label{fig:empatia}
+\end{figure}
+
+% ============================================================
+\subsection{Enunciado do Problema}
+
+A partir da síntese dos dados da Imersão e da construção da persona, o problema central
+do projeto foi definido no seguinte enunciado:
+
+\vspace{0.3cm}
+\begin{quote}
+\textit{Pequenos comerciantes da Região Metropolitana do Recife sofrem prejuízos
+financeiros recorrentes causados por alagamentos porque não dispõem de alertas
+antecipados e canais de comunicação eficazes que permitam agir antes que a água invada
+seus estabelecimentos.}
+\end{quote}
+
+\vspace{0.2cm}
+\noindent Esse enunciado é fundamentado pelo \textbf{Ponto de Vista (POV)} construído
+a partir da persona:
+
+\vspace{0.2cm}
+\noindent \textbf{[Usuário]} Adalberto, pequeno comerciante de Afogados, \textbf{[necessidade]}
+precisa de um sistema de alerta antecipado e hiperlocal sobre riscos de alagamento
+\textbf{[insight]} porque a ausência de comunicação oficial em tempo hábil o impede de
+proteger seu estoque, resultando em prejuízos financeiros cíclicos que ameaçam a
+sobrevivência do seu negócio.
+
+% ============================================================
+\subsection{Jornada do Usuário}
+
+A Jornada do Usuário foi mapeada na perspectiva \textbf{anterior à solução}, ou seja,
+descrevendo o fluxo real e atual de Adalberto durante um evento de chuva forte — com
+suas ações, decisões e estado emocional em cada fase.
+
+\vspace{0.2cm}
+\noindent\textbf{Fase 1 — Antes da Chuva:} Adalberto acorda e verifica o céu pela
+janela. Checa os grupos de WhatsApp para ver se algum lojista postou alerta. Com base
+nessa observação informal, decide se abre ou não o mercadinho e começa a cobrir
+prateleiras com lona por precaução. \textit{Estado emocional: ansiedade e incerteza.}
+
+\noindent\textbf{Fase 2 — Durante a Chuva:} Acompanha o volume da chuva pela porta da
+loja e tenta suspender equipamentos eletrônicos das tomadas às pressas. Quando a água
+começa a avançar pela calçada, fecha o estabelecimento. Registra os danos pelo celular
+e desabafa no grupo de WhatsApp com outros lojistas. \textit{Estado emocional: desespero
+e impotência.}
+
+\noindent\textbf{Fase 3 — Após a Chuva:} Avalia os danos — mercadorias molhadas,
+equipamentos comprometidos, lama com odor de esgoto. Realiza a limpeza pesada antes de
+poder reabrir, o que pode levar dias. Descarta o estoque perdido sem qualquer
+ressarcimento. Reabre o estabelecimento com movimento abaixo do normal, pois o cheiro
+afasta os clientes por até uma semana. Repõe as perdas do próprio bolso, sem seguro ou
+apoio institucional. \textit{Estado emocional: resignação e frustração crônica.}
+
+\vspace{0.3cm}
+\noindent A Figura~\ref{fig:jornada} apresenta a representação visual da Jornada do
+Usuário elaborada no Figma.
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=\textwidth]{jornada-usuario.png}
+    \caption{Mapa da Jornada do Usuário}
+\end{figure}
+
+% Referências Completas
+\newpage
+\section{Referências}
+
+\noindent SILVA, S. P. \textbf{Sustentabilidade e interesses capitalistas nos espaços urbanos no entorno do rio Capibaribe, na cidade do Recife}. Dialnet, 2024. Disponível em: \url{https://dialnet.unirioja.es/descarga/articulo/10252730.pdf}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent ALBUQUERQUE, E. V. S. C. \textbf{Quintal das Águas: Um estudo sobre a formação dos quintais (Estudo sobre alagamentos e o Canal do Fragoso na RMR)}. Repositório Institucional UFPE, Recife, 2023. Disponível em: \url{https://repositorio.ufpe.br/bitstream/123456789/51050/6/TCC\%20Eduarda\%20Vit\%C3\%B3ria\%20Santos\%20Cavalcanti\%20de\%20Albuquerque\%20\%284\%29.pdf}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent VITRUVIUS. \textbf{Plano de ação climática de Recife: estratégias e desafios para uma cidade vulnerável}. Arquitextos, São Paulo, ano 23, 2022. Disponível em: \url{http://vitruvius.com.br/revistas/read/arquitextos/23.269/8624}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent CARMO, A. J. A. \textbf{Impactos do Crescimento Urbano e a Dinâmica do Comércio Local na RMR}. Tese (Doutorado) – Universidade Federal de Pernambuco. Repositório Institucional UFPE, Recife, 2023. Disponível em: \url{https://repositorio.ufpe.br/bitstream/123456789/63480/1/TESE\%20Alison\%20Jorge\%20Alves\%20do\%20Carmo.pdf}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent LEITE, A. P. R. H. \textbf{A importância da educação ambiental na gestão de resíduos sólidos e redução de riscos de desastres}. Dissertação (Mestrado) – Repositório Institucional da UFPB, João Pessoa, 2022. Disponível em: \url{https://repositorio.ufpb.br/jspui/bitstream/123456789/34970/1/AnaPaulaRibeiroDeHollandaLeite_Dissert.pdf}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent ESPÍNDOLA, C. J.; NODARI, E. S. \textbf{Impacts of social and environmental disasters}. Ambiente \& Sociedade, SciELO, 2023. Disponível em: \url{https://www.scielo.br/j/asoc/a/McrvSb9n9nMb5cL6cMYVPYf/?lang=pt}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent IPEA. \textbf{Boletim Regional, Urbano e Ambiental (Análise de vulnerabilidade climática)}. Repositório IPEA, Brasília, 2021. Disponível em: \url{https://repositorio.ipea.gov.br/bitstreams/5d9f3c80-8096-4797-95eb-9c2253c065a1/download}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent ENAP. \textbf{Fortalecimento da Capacidade Adaptativa nas Capitais Litorâneas do Nordeste (Estudo de Caso Recife)}. Repositório ENAP, Brasília, 2023. Disponível em: \url{https://repositorio.enap.gov.br/jspui/bitstream/1/9788/7/Grupo\%207\%20-\%20Fortalecimento\%20da\%20capacidade\%20adaptativa\%20nas\%20capitais\%20litor\%C3\%A2neas\%20do\%20Nordeste.pdf}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent ICLEI – Governos Locais pela Sustentabilidade. \textbf{Análise de Risco e Vulnerabilidade Climática (ARVC)}. ICLEI América do Sul, São Paulo, 2025. Disponível em: \url{https://americadosul.iclei.org/wp-content/uploads/sites/19/2025/10/iclei-arvc-piaui-2025-4.pdf}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent INSTITUTO RUI BARBOSA (IRB). \textbf{Gestão, controle e regulação do saneamento básico: impactos na economia}. IRB, 2020. Disponível em: \url{https://irbcontas.org.br/wp-content/uploads/2025/05/gestao-controle-e-regulacao-do-saneamento-basico.pdf}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent DEPARTAMENTO DE ECONOMIA E ESTATÍSTICA (DEE). \textbf{Cidades e comunidades sustentáveis: indicadores perante as metas do ODS 11}. DEE, 2023. Disponível em: \url{https://dee.rs.gov.br/upload/arquivos/202312/20174123-caderno-ods-11-cidades-e-comunidades-sustentaveis-o-rio-grande-do-sul-frente-as-metas-do-ods-11-dez-2023-1.pdf}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent G1 PERNAMBUCO. \textbf{Enxurrada leva milho e outras mercadorias juninas estocadas por comerciantes no Recife}. G1 PE, Recife, 23 jun. 2022. Disponível em: \url{https://g1.globo.com/pe/pernambuco/noticia/2022/06/23/enxurrada-leva-milho-e-outras-mercadorias-juninas-estocadas-por-comerciantes-no-recife.ghtml}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent DIARIO DE PERNAMBUCO. \textbf{Comerciantes do Mercado de Afogados denunciam perda de clientes por conta de esgoto a céu aberto e alagamentos}. Diario de Pernambuco, Recife, 7 ago. 2025. Disponível em: \url{https://www.diariodepernambuco.com.br/vida-urbana/2025/08/7796370-comerciantes-do-mercado-de-afogados-denunciam-perda-de-clientes-por-conta-de-esgoto-a-ceu-aberto.html}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent MOVIMENTO ECONÔMICO. \textbf{Chuvas podem reduzir as vendas do comércio na RMR em até 30\%}. Movimento Econômico, Recife, 31 maio 2022. Disponível em: \url{https://movimentoeconomico.com.br/economia/2022/05/31/chuvas-podem-ter-reduzido-as-vendas-do-comercio-de-20-a-30-numa-estimativa-feita-pelo-cdl-recife/}. Acesso em: 19 maio 2026.
+
+\vspace{0.2cm}
+\noindent CBN RECIFE. \textbf{Governo de Pernambuco mapeia obstruções em rios para reduzir impactos de enchentes no comércio e vias}. Portal CBN Recife, Recife, 7 maio 2026. Disponível em: \url{https://www.cbnrecife.com/2026/05/07/governo-de-pernambuco-mapeia-obstrucoes-em-rios-para-reduzir-impactos-de-enchentes/}. Acesso em: 19 maio 2026.
+
+\end{document}
